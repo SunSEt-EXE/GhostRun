@@ -30,6 +30,8 @@ GhostRun is a **terminal overlay**, not another terminal window to manage:
 
 ## Features
 
+![GhostRun output panel](docs/output.png)
+
 ### Any shell, one line
 Switch interpreters on the fly: `.cmd`, `.ps` (Windows PowerShell 5.1), `.pwsh`
 (PowerShell 7), `.bash` / `.sh` (Git for Windows), `.wsl`, `.node`, `.py`, `.php`,
