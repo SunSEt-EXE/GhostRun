@@ -5327,7 +5327,6 @@ def main():
                 return
         ctk.set_appearance_mode("dark")
         app = GhostRun()
-        app = GhostRun()
         app.start_ipc(handles)
         app.mainloop()
         log("mainloop завершён")
