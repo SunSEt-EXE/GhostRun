@@ -5325,6 +5325,8 @@ def main():
                 print("GhostRun уже запущен. Если в трее пусто — сними зависший процесс "
                       "GhostRun.exe / python.exe или запусти с --no-single.")
                 return
+        ctk.set_appearance_mode("dark")
+        app = GhostRun()
         app = GhostRun()
         app.start_ipc(handles)
         app.mainloop()
