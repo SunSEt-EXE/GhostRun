@@ -18,7 +18,7 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz, a.scripts, a.binaries, getattr(a, "zipfiles", []), a.datas, [],
     name="GhostRun",
-    debug=False, strip=False, upx=True,
+    debug=False, strip=False, upx=False,
     upx_exclude=["vcruntime140.dll", "python3*.dll"],
     runtime_tmpdir=None,
     console=False,
