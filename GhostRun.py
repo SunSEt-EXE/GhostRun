@@ -1603,7 +1603,8 @@ def apply_update(new_exe, restart_hidden=False):
         ":copied",
         'echo replaced ok >> "%LOG%"',
         f'del /f /q "{t_new}" >nul 2>nul',
-        f'start "" "{t_dst}" {args}',
+        f'runas /trustlevel:0x20000 "\\"{t_dst}\\" {args}" >nul 2>&1',
+        f'if errorlevel 1 start "" "{t_dst}" {args}',
         "goto finish",
         ":failed",
         'echo replace FAILED >> "%LOG%"',
@@ -1785,10 +1786,13 @@ class WinTray:
 
     def _add_icon(self):
         self._load_icon()
-        if _s32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(self._nid())):
-            self._added = True
-        else:
-            log("трей: NIM_ADD провалился, код %s" % ctypes.get_last_error())
+        nid = self._nid()
+        for _ in range(5):
+            if _s32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(nid)):
+                self._added = True
+                return
+            time.sleep(0.3)
+        log("трей: NIM_ADD провалился, код %s" % ctypes.get_last_error())
 
     def _modify_icon(self):
         if self._added:
