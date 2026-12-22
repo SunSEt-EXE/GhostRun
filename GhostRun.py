@@ -36,7 +36,7 @@ import keyboard
 from tkinter import colorchooser, filedialog, messagebox, font as tkfont
 
 APP_NAME = "GhostRun"
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 UPDATE_REPO = "SunSet-EXE/GhostRun"
 APP_URL = "https://github.com/" + UPDATE_REPO
 UPDATE_API = "https://api.github.com/repos/%s/releases/latest" % UPDATE_REPO
