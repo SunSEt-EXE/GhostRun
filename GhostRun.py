@@ -1603,6 +1603,8 @@ def apply_update(new_exe, restart_hidden=False):
         ":copied",
         'echo replaced ok >> "%LOG%"',
         f'del /f /q "{t_new}" >nul 2>nul',
+        'set "_PYI_PARENT_PROCESS_LEVEL="',
+        'set "_PYI_SPLASH_IPC="',
         f'runas /trustlevel:0x20000 "\\"{t_dst}\\" {args}" >nul 2>&1',
         f'if errorlevel 1 start "" "{t_dst}" {args}',
         "goto finish",
