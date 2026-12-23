@@ -15,24 +15,52 @@ jobs:
       PYTHONUTF8: 1
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Dependencies
         run: python -m pip install --upgrade pip pyinstaller customtkinter keyboard
 
+      - name: Sync version from GhostRun.py
+        id: ver
+        run: |
+          python -c '
+          import os, re
+
+          with open("GhostRun.py", encoding="utf-8") as f:
+              ver = re.search(r"__version__\s*=\s*[\"\x27]([^\"\x27]+)[\"\x27]", f.read()).group(1)
+
+          parts = [int(x) for x in re.findall(r"\d+", ver)[:4]]
+          while len(parts) < 4:
+              parts.append(0)
+          ver_tuple = f"({parts[0]}, {parts[1]}, {parts[2]}, {parts[3]})"
+          ver_str = ".".join(map(str, parts))
+
+          info_file = "version_info.txt"
+          with open(info_file, encoding="utf-8") as f:
+              content = f.read()
+
+          content = re.sub(r"(filevers|prodvers)=\(\d+,\s*\d+,\s*\d+,\s*\d+\)", rf"\1={ver_tuple}", content)
+          content = re.sub(r"(StringStruct\(\x27(?:FileVersion|ProductVersion)\x27,\s*\x27)[^\x27]+(\x27\))", rf"\g<1>{ver_str}\g<2>", content)
+
+          with open(info_file, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"ver={ver}\n")
+          print(f"Synced version: {ver} -> {ver_str} {ver_tuple}")
+          '
+
       - name: Build
         run: python -m PyInstaller --noconfirm --clean GhostRun.spec
-
-      - name: Version from tag
-        id: ver
-        shell: bash
-        run: echo "ver=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Release kit
         run: python build_release.py ${{ steps.ver.outputs.ver }}
 
       - name: Publish assets
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           draft: false
