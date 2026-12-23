@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers=(1, 0, 5, 0),
+    prodvers=(1, 0, 5, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -14,11 +14,11 @@ VSVersionInfo(
       StringTable('040904B0', [
         StringStruct('CompanyName', 'GhostRun'),
         StringStruct('FileDescription', 'GhostRun Console'),
-        StringStruct('FileVersion', '1.0.1.0'),
+        StringStruct('FileVersion', '1.0.5.0'),
         StringStruct('InternalName', 'GhostRun'),
         StringStruct('OriginalFilename', 'GhostRun.exe'),
         StringStruct('ProductName', 'GhostRun'),
-        StringStruct('ProductVersion', '1.0.1.0')
+        StringStruct('ProductVersion', '1.0.5.0')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
